@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Illustrations
+
+When adding a new title scene (`src/fragments/_scene-<slug>.html`) that includes Cherie's avatar, reuse the canonical SVG `<g>` from `src/fragments/_avatar-cherie.svg` (scaled and positioned via `transform`) rather than redrawing it.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
