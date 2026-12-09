@@ -1,0 +1,223 @@
+<style>
+  .mindset-post { min-width: 0; }
+  .mindset-post > section { margin-top: 56px; }
+  .mindset-post .mindset-opening > p:first-child { font-size: 1.15em; }
+  .mindset-post .mindset-opening > p + p { margin-top: 16px; }
+  .mindset-post figure { margin: 28px 0; padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .mindset-post figure .mindset-label { margin: 0 0 10px; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .mindset-post figure .mindset-title { margin: 0 0 24px; font-size: 1.25rem; line-height: 1.35; }
+  .mindset-post figcaption { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); text-align: left; }
+  .mindset-post .mindset-pull { padding-left: 20px; border-left: 3px solid var(--accent); font-size: 1.1em; }
+  .mindset-post .mindset-node { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .mindset-post .mindset-node h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+  .mindset-post .mindset-node p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  .mindset-post .mindset-tag { display: block; margin-bottom: 6px; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .mindset-post .mindset-tag.warn { color: var(--caution); }
+  /* Diagram 1: whack-a-mole chain */
+  .mindset-post .whack-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; list-style: none; padding: 0; margin: 0; }
+  .mindset-post .whack-chain > li { position: relative; margin: 0; }
+  .mindset-post .whack-chain > li:not(:last-child)::after { content: "\2192"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); color: var(--caution); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+  .mindset-post .mini-site { margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  .mindset-post .mini-nav { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .mindset-post .mini-dot { width: 14px; height: 6px; border-radius: 99px; background: #2563eb; }
+  .mindset-post .mini-dot.green { background: #16a34a; }
+  .mindset-post .mini-dot.muted { background: var(--line); width: 26px; }
+  .mindset-post .mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mindset-post .mini-row.broken { align-items: flex-start; }
+  .mindset-post .mini-lines { flex: 1; display: grid; gap: 5px; }
+  .mindset-post .mini-line { height: 5px; border-radius: 99px; background: var(--line); width: 85%; }
+  .mindset-post .mini-line.short { width: 55%; }
+  .mindset-post .mini-btn { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #ffffff; white-space: nowrap; }
+  .mindset-post .mini-btn.blue { background: #2563eb; }
+  .mindset-post .mini-btn.green { background: #16a34a; }
+  .mindset-post .mini-btn.tilted { transform: translate(2px, 5px) rotate(-3deg); }
+  .mindset-post .whack-note { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--caution); background: var(--accent-soft); font-size: .9rem; line-height: 1.6; }
+  /* Diagram 2: rewind the blue button */
+  .mindset-post .rewind-trigger { max-width: 560px; margin: 0 auto; padding: 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); text-align: center; }
+  .mindset-post .rewind-trigger strong { display: block; margin-bottom: 4px; }
+  .mindset-post .rewind-trigger p { margin: 0; font-size: .92rem; line-height: 1.55; }
+  .mindset-post .mindset-arrow { display: flex; align-items: center; justify-content: center; min-height: 30px; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  .mindset-post .rewind-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .mindset-post .rewind-branches .mindset-node { position: relative; border-top: 3px solid var(--accent); }
+  .mindset-post .rewind-branches .mindset-node::before { content: ""; position: absolute; height: 22px; top: -25px; left: 50%; border-left: 1px solid var(--line); }
+  .mindset-post .mindset-example { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--ink); font-size: .85rem; line-height: 1.5; }
+  /* Diagram 3: side-by-side shift */
+  .mindset-post .shift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mindset-post .shift-col { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .mindset-post .shift-col.process { border-color: var(--accent); background: var(--accent-soft); }
+  .mindset-post .shift-col h3 { margin: 0 0 12px; font-size: 1.05rem; }
+  .mindset-post .shift-list { margin: 0; padding-left: 18px; font-size: .92rem; line-height: 1.6; }
+  .mindset-post .shift-list li + li { margin-top: 8px; }
+  .mindset-post .shift-footer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+  .mindset-post .shift-col.process .shift-footer { color: var(--ink); font-weight: 600; }
+  @media (max-width: 1320px) and (min-width: 1101px), (max-width: 780px) {
+    .mindset-post .whack-chain { grid-template-columns: 1fr; gap: 24px; }
+    .mindset-post .whack-chain > li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -22px; transform: translateX(-50%); }
+    .mindset-post .rewind-branches { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+    .mindset-post .rewind-branches .mindset-node::before { display: none; }
+    .mindset-post .shift-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .mindset-post figure { break-inside: avoid; }
+    .mindset-post h2, .mindset-post h3 { break-after: avoid; }
+  }
+</style>
+<div class="mindset-post">
+  <div class="mindset-opening">
+    <p>When people start shifting to working with agents, a question comes up a lot: what is the hardest thing to get right?</p>
+    <p>Is it knowing how to use the tools? Is it keeping up with all the concepts: prompts, LLMs, MCP, RAG, subagents, harness engineering? Is it figuring out how to make sure the agent does the right thing?</p>
+    <p>All of those are real things to learn. But looking back at the projects I've written about here, none of them turned out to be the biggest hurdle for me.</p>
+    <p><strong>The hardest thing, and the biggest unlock, was my own mindset shift on how to work with agents.</strong></p>
+    <p>I learnt that lesson the slow way across a few different projects on this site. To show what I mean without all the surrounding complexity, it helps to step back to a much simpler example.</p>
+  </div>
+
+  <section id="a-simpler-example" aria-labelledby="button-trap-title">
+    <h2 id="button-trap-title">A simpler example</h2>
+    <p>Imagine you have a website, and you want to add a button so visitors can learn more.</p>
+    <p>You ask your agent: "Add a Learn more button."</p>
+    <p>It adds the button, and it's blue. You wanted it to be green.</p>
+    <p>So you ask it: "Make it green."</p>
+    <p>It makes the button green, and in doing so it updates the shared colour and turns everything else on the site that was blue into green too.</p>
+    <p>So you ask it to fix that as well. The other colours come back, and now something else on the page gets misaligned.</p>
+
+    <figure aria-labelledby="whack-title" aria-describedby="whack-caption">
+      <p class="mindset-label">01 / Fixing the product</p>
+      <h3 class="mindset-title" id="whack-title">Fixing one symptom at a time keeps you in a loop.</h3>
+      <ol class="whack-chain" aria-label="Three steps of patching a website button by hand with an agent">
+        <li class="mindset-node">
+          <span class="mindset-tag">1. First pass</span>
+          <h3>"Add a Learn more button"</h3>
+          <p>The agent fills in the blanks. You get a blue button.</p>
+          <div class="mini-site" aria-hidden="true">
+            <div class="mini-nav"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot muted"></span></div>
+            <div class="mini-row">
+              <div class="mini-lines"><span class="mini-line"></span><span class="mini-line short"></span></div>
+              <span class="mini-btn blue">Learn more</span>
+            </div>
+          </div>
+        </li>
+        <li class="mindset-node">
+          <span class="mindset-tag warn">2. Patch the output</span>
+          <h3>"Make it green"</h3>
+          <p>The button turns green, and so does every blue element on the site.</p>
+          <div class="mini-site" aria-hidden="true">
+            <div class="mini-nav"><span class="mini-dot green"></span><span class="mini-dot green"></span><span class="mini-dot muted"></span></div>
+            <div class="mini-row">
+              <div class="mini-lines"><span class="mini-line"></span><span class="mini-line short"></span></div>
+              <span class="mini-btn green">Learn more</span>
+            </div>
+          </div>
+        </li>
+        <li class="mindset-node">
+          <span class="mindset-tag warn">3. Patch the patch</span>
+          <h3>"Fix the rest back to blue"</h3>
+          <p>The colours come back, and the layout shifts out of alignment.</p>
+          <div class="mini-site" aria-hidden="true">
+            <div class="mini-nav"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot muted"></span></div>
+            <div class="mini-row broken">
+              <div class="mini-lines"><span class="mini-line"></span><span class="mini-line short"></span></div>
+              <span class="mini-btn green tilted">Learn more</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="whack-note"><strong>Notice what happened:</strong> three turns spent repairing the website, and nothing changed about how the agent will handle the next button.</p>
+      <figcaption id="whack-caption">When each correction stays inside one chat, you end up repeating the same steering on the next change.</figcaption>
+    </figure>
+  </section>
+
+  <section id="more-specific-or-something-else" aria-labelledby="specific-title">
+    <h2 id="specific-title">Is the answer just "be more specific"?</h2>
+    <p>This is a common story when people start working with AI. And the answer you hear most often makes sense at first: you have to be really specific with how you tell the agent what to do.</p>
+    <p>Give it the exact hex code. Name the CSS class. Tell it not to touch the navigation bar. Remind it to keep the alignment intact.</p>
+    <p>That can help you get through this one change. What I found, though, is that it gets tiring quickly. If every task relies on you remembering every constraint in advance and typing it out each time, the work starts to feel like babysitting.</p>
+    <p class="mindset-pull">In the button example, we are only fixing the product (the website). The shift is moving to fixing the process that builds the product.</p>
+    <p>Looking back, that is the same thread running through my earlier posts. In <a href="/copilot-pr-squad/01-build-the-process/">Copilot PR Squad</a>, I stopped fixing individual PRs and focused on the rules driving them. In <a href="/engineering-the-next-level/">Everything vs. Zombies</a>, I moved from one-off prompts to specs, pilots and tests. In <a href="/from-a-compliment-to-a-toolkit/">my writing toolkit</a>, I tracked what I kept correcting and fed it back into defaults and profiles.</p>
+  </section>
+
+  <section id="rewind-the-blue-button" aria-labelledby="rewind-title">
+    <h2 id="rewind-title">Rewind the blue button</h2>
+    <p>Next time this happens to you, try rewinding to the moment the blue button first appeared. Before saying "make it green," pause and ask a different question:</p>
+    <p><strong>Why did the agent choose blue? What is missing in our process?</strong></p>
+    <p>That one question opens up a very different set of options.</p>
+
+    <figure aria-labelledby="rewind-fig-title" aria-describedby="rewind-fig-caption">
+      <p class="mindset-label">02 / Fixing the process</p>
+      <h3 class="mindset-title" id="rewind-fig-title">Use the surprise to see what the process is missing.</h3>
+      <div class="rewind-trigger">
+        <strong>The agent added a blue button</strong>
+        <p>Before repainting it, ask what context or checkpoint would have helped it make a better call.</p>
+      </div>
+      <div class="mindset-arrow" aria-hidden="true">&darr;</div>
+      <div class="rewind-branches">
+        <div class="mindset-node">
+          <span class="mindset-tag">Gate: clarify</span>
+          <h3>Ask before changing</h3>
+          <p>When a request leaves room to guess, should the agent ask a couple of questions before touching code?</p>
+          <span class="mindset-example">"Where should the button go, and should it use the primary green style?"</span>
+        </div>
+        <div class="mindset-node">
+          <span class="mindset-tag">Gate: preview</span>
+          <h3>Mock it first</h3>
+          <p>Should visual changes go through a quick mock or preview before landing on the site?</p>
+          <span class="mindset-example">Catch the wrong colour or layout before other parts of the page are affected.</span>
+        </div>
+        <div class="mindset-node">
+          <span class="mindset-tag">Context: rules</span>
+          <h3>Write the rule down</h3>
+          <p>Are we missing a CSS rule or design token that says primary buttons are green, separate from links and nav?</p>
+          <span class="mindset-example"><code>.btn-primary { background: var(--btn-green); }</code></span>
+        </div>
+      </div>
+      <figcaption id="rewind-fig-caption">Each option addresses the cause, not just the button, so the next change starts from a better place.</figcaption>
+    </figure>
+
+    <p>Notice how differently those fixes behave over time. A CSS rule doesn't just help with today's button; it makes it much less likely that tomorrow's button will borrow the navigation bar's colour. A preview step doesn't just catch one misaligned button; it gives you a place to spot layout drift on future UI changes too.</p>
+  </section>
+
+  <section id="gates-and-context" aria-labelledby="gates-title">
+    <h2 id="gates-title">What you're actually shaping</h2>
+    <p>For me, this is what the shift comes down to: instead of trying to make each individual instruction more specific, I focus on engineering the <strong>gates</strong> and the <strong>context</strong> I pass to my agents, in a repeatable way that carries over from one task to the next.</p>
+    <ul>
+      <li><strong>Context</strong> is what the agent shouldn't have to guess: design tokens, coding rules, examples of good output, and clear boundaries on what to leave alone.</li>
+      <li><strong>Gates</strong> are the checkpoints that keep small guesses from turning into messy rework: clarifying questions, visual mocks, automated checks, and reviews before changes land.</li>
+    </ul>
+
+    <figure aria-labelledby="shift-title" aria-describedby="shift-caption">
+      <p class="mindset-label">03 / The mindset shift</p>
+      <h3 class="mindset-title" id="shift-title">Fixing the product vs. improving the process.</h3>
+      <div class="shift-grid">
+        <div class="shift-col">
+          <span class="mindset-tag warn">Fixing the product</span>
+          <h3>Steer every output by hand</h3>
+          <ul class="shift-list">
+            <li>Treat each wrong output as a prompt to rewrite.</li>
+            <li>Pack more detail into each individual request.</li>
+            <li>Patch side effects as they show up.</li>
+            <li>Start from the same place on the next task.</li>
+          </ul>
+          <p class="shift-footer">You stay in the loop for every detail, and the process never learns.</p>
+        </div>
+        <div class="shift-col process">
+          <span class="mindset-tag">Fixing the process</span>
+          <h3>Shape the gates and context</h3>
+          <ul class="shift-list">
+            <li>Treat each surprise as a clue about missing context or a missing gate.</li>
+            <li>Capture stable rules once in code, docs, or reusable skills.</li>
+            <li>Add lightweight checkpoints where judgement matters.</li>
+            <li>Let each fix make the next run a little cleaner.</li>
+          </ul>
+          <p class="shift-footer">More autonomy for the agent, and more confidence for you.</p>
+        </div>
+      </div>
+      <figcaption id="shift-caption">It still takes iteration and review, just aimed at the system around the work rather than every single output.</figcaption>
+    </figure>
+  </section>
+
+  <section id="when-it-became-fun-again" aria-labelledby="unlock-title">
+    <h2 id="unlock-title">When the work became fun again</h2>
+    <p>The agent still doesn't get everything right on the first try. I still review what comes back, and I still adjust the rules when something surprises me.</p>
+    <p>What changed for me was how the work felt. When I was only fixing outputs, working with agents could feel frustrating and repetitive, like playing whack-a-mole with my own code. Once this shift clicked, and I started treating every surprise as something to fold back into the process, the work suddenly became fun again.</p>
+    <p>Each adjustment meant the agent could take on a little more on its own, and I could feel a little more confident that it was doing the right thing. If working with agents has felt exhausting lately, try stepping back one level on the next blue button you run into. You might find the fun comes back too.</p>
+  </section>
+</div>
